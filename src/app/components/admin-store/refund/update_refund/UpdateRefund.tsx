@@ -230,19 +230,17 @@ const UpdateRefundCS: FC = () => {
     return valid
   }
 
-  const formData = new FormData()
-  const appendIfNotDefault = (key: any, value: any) => {
-    if (value !== null && value !== undefined && value !== '' && value !== 0) {
-      formData.append(key, String(value))
-    }
-  }
-
   // Handle Submit Update Refund
   const handleUpdateRefund = async () => {
     if (RefundValidation()) {
       setIsLoading(true)
 
       const formData = new FormData()
+      const appendIfNotDefault = (key: any, value: any) => {
+        if (value !== null && value !== undefined && value !== '' && value !== 0) {
+          formData.append(key, String(value))
+        }
+      }
 
       appendIfNotDefault('order_id', String(refundValues.order_id || ''))
       appendIfNotDefault('refund_status', refundValues.refund_status || '')
